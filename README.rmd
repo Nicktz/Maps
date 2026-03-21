@@ -65,7 +65,7 @@ Rolling_Beta <-
 
 ```
 
-
+## Visualise the manager betas
 
 ```{r, eval = T}
 
@@ -75,5 +75,36 @@ g
 
 ```
 
+
+
+# Music Genre plots
+
+Description here...
+
+```{r, eval = F}
+
+# Step 1: Define our lists:
+genres <- fmxdat::spotify %>% filter(!is.na(genre)) %>% group_split(genre)
+
+
+Result <- 
+    genres %>% map_df(~genre_wrangles(., TopQtiles = 0.8, BotQtiles = 0.2))
+
+#----------------------------------------------------
+# Let's now create a plot of each category using a mapping function on a plot.
+#----------------------------------------------------
+
+cats <- Result %>% group_split(which)
+# Create folder for plots in home directory:
+rmsfuns::build_path("Plots")
+                               
+# Mapper function:
+                               
+# You can do the above quietly, ie without warnings using walk, not map - comes down to the same thing...
+cats %>% walk(~Plotting_music_catogories(.))
+# Let's now create plots per category...
+# cats %>% map(~Plotting_music_catogories(.))
+
+```
 
 

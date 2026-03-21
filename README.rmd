@@ -8,13 +8,14 @@ output:
 
 This folder, which is backed up on github, will take you through the SAC framework using lists and maps.
 
-```{r, attr.message=F}
+```{r, message=FALSE}
+
+knitr::opts_chunk$set(message = FALSE)
 
 rm(list = ls()) # Clean your environment:
 gc() # garbage collection - It can be useful to call gc after a large object has been removed, as this may prompt R to return memory to the operating system.
 library(tidyverse)
 list.files('code/', full.names = T, recursive = T) %>% .[grepl('.R', .)] %>% as.list() %>% walk(~source(.))
-
 library(fmxdat)
 
 ```
@@ -33,6 +34,7 @@ I've been tasked to ....
 # Data:
 active_mans <- fmxdat::ASISA
 BM <- fmxdat::Local_Indexes %>% filter(Tickers %in% "J433")
+BM_Monthly <- BM %>% select(date, BM_Monthly = Returns)
 
 # Split manager returns into its own list:
 
@@ -51,7 +53,7 @@ Here we create a function that does a rolling 36 month regression for each manag
 
 This is a map within a map.
 
-```{r, eval = F}
+```{r, eval = T}
 
 #----------------------------------------------------
 # Note this will take some time to run...
@@ -65,7 +67,7 @@ Rolling_Beta <-
 
 
 
-```{r, eval = F}
+```{r, eval = T}
 
 g <- jitter_plotter_of_betas(Rolling_Beta, Months_back = 120, Save = F, Loc = NULL)
 

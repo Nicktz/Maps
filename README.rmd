@@ -15,11 +15,63 @@ gc() # garbage collection - It can be useful to call gc after a large object has
 library(tidyverse)
 list.files('code/', full.names = T, recursive = T) %>% .[grepl('.R', .)] %>% as.list() %>% walk(~source(.))
 
+library(fmxdat)
+
+```
+
+
+# In this step, I want to load my data into R.
+
+The data looks at fund manager returns, that I want to run a regression on.
+
+I've been tasked to ....
+
+* Add your own detail and understanding of the question
+
+```{r}
+
+# Data:
+active_mans <- fmxdat::ASISA
+BM <- fmxdat::Local_Indexes %>% filter(Tickers %in% "J433")
+
+# Split manager returns into its own list:
+
+Manager_list <- active_mans %>% group_split(FundName)
+# E.g., now see:
+# Manager_list[[1]]
+# Manager Count:
+length(Manager_list)
+
+```
+
+
+## Rolling Regression function
+
+Here we create a function that does a rolling 36 month regression for each manager onto the benchmark.
+
+This is a map within a map.
+
+```{r, eval = F}
+
+#----------------------------------------------------
+# Note this will take some time to run...
+#----------------------------------------------------
+
+Rolling_Beta <- 
+    Manager_list[1:20] %>% map_df(~Roll_regression_map(., BM_Monthly, Nsel = 36, Silent = F))
+
+
 ```
 
 
 
+```{r, eval = F}
 
+g <- jitter_plotter_of_betas(Rolling_Beta, Months_back = 120, Save = F, Loc = NULL)
+
+g
+
+```
 
 
 

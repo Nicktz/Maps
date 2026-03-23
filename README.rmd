@@ -79,7 +79,9 @@ g
 
 # Music Genre plots
 
-Description here...
+Note that this part will use a function that saves plots in your folder.
+
+
 
 ```{r, eval = F}
 
@@ -101,7 +103,7 @@ rmsfuns::build_path("Plots")
 # Mapper function:
                                
 # You can do the above quietly, ie without warnings using walk, not map - comes down to the same thing...
-cats %>% walk(~Plotting_music_catogories(.))
+cats %>% walk(~Plotting_music_catogories(., Save = T))
 # Let's now create plots per category...
 # cats %>% map(~Plotting_music_catogories(.))
 

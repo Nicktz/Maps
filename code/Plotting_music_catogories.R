@@ -1,5 +1,5 @@
 
-Plotting_music_catogories <- function(cats){
+Plotting_music_catogories <- function(cats, Save = F){
 
     # catsel <- cats[[1]]
     catsel <- cats
@@ -31,7 +31,10 @@ Plotting_music_catogories <- function(cats){
 
     # Now sav:
 
-    ggsave(filename = glue::glue('Plots/{unique(catsel$which)}.png'), plot = gsav,
-           device = 'png', width = 12, height = 6)
+    if(Save){
+        ggsave(filename = glue::glue('Plots/{unique(catsel$which)}.png'), plot = gsav,
+               device = 'png', width = 12, height = 6)
+    }
+
 }
 
